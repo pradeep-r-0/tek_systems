@@ -1,0 +1,81 @@
+<div align="center" table-layout: fixed>
+  <table>
+    <% if @error.present? %>
+      <p style="color:red"><%= @error %></p>
+    <% else %>
+    <th colspan="2" class="weather-header">
+        Weather Report
+    </th> 
+
+    <tr>
+      <td>Location</td>
+      <td style="white-space: normal; word-wrap: break-word; max-width: 300px;">
+        <%= simple_format(@weather[:location]) %>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Pincode
+      </td>
+      <td>
+        <%= @weather[:zipcode] %>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Current Temperature
+      </td>
+      <td>
+        <%= @weather[:temperature] %> °C
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Maximum Temperature
+      </td>
+      <td>
+        <%= @weather[:temp_max] %>
+      </td>
+    </tr>
+  
+    <tr>
+      <td>
+        Minimum Temperature
+      </td>
+      <td>
+        <%= @weather[:temp_min] %>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Summary
+      </td>
+      <td> <%= @weather[:description] %> </td>
+    </tr>
+
+    <tr>
+      <td>
+        Last Updated at
+      </td>
+      <td>
+        <%= @weather[:fetched_at] %>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        From Cache
+      </td>
+      <td>
+      <%= !!@weather[:fromCache] %>
+      </td>
+    </tr>
+    <% end %>
+
+  </table>
+  <%= link_to "Search again", root_path %>
+</div>

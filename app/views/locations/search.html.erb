@@ -1,0 +1,43 @@
+<div align='center'>
+  <h2>Know Weather Updates</h2>
+
+  <%= form_with url: locations_result_path, method: :post, local: true do |form| %>
+    <div>
+      <%= form.label :location, "Enter a location" %><br>
+      <%= form.text_field :location, id: "autocomplete", placeholder: "Search location...", autocomplete: "off" %>
+      <%= form.hidden_field :lat, id: "lat" %>
+      <%= form.hidden_field :lng, id: "lng" %>
+      <%= form.hidden_field :zipcode, id: "zipcode" %>
+    </div>
+    <br>
+    <%= form.submit "Get Temperature" %>
+  <% end %>
+
+  <!-- Google Maps Places API -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB2qL59LK7Vy1gxAstyopXAm8feTcbbIBk&libraries=places"></script>
+  <script>
+    function initAutocomplete() {
+      var input = document.getElementById('autocomplete');
+      var autocomplete = new google.maps.places.Autocomplete(input);
+
+      autocomplete.addListener('place_changed', function() {
+        var place = autocomplete.getPlace();
+        if (place.geometry) {
+          document.getElementById('lat').value = place.geometry.location.lat();
+          document.getElementById('lng').value = place.geometry.location.lng();
+        }
+        var zipcode = "";
+        if (place.address_components) {
+          place.address_components.forEach(function(component) {
+            if (component.types.includes("postal_code")) {
+              zipcode = component.long_name;
+            }
+          });
+        }
+        document.getElementById('zipcode').value = zipcode;
+      });
+    }
+
+    google.maps.event.addDomListener(window, 'load', initAutocomplete);
+  </script>
+</div>
