@@ -11,7 +11,6 @@ class LocationsController < ApplicationController
     country = params[:country] || "IN"
 
     @weather = WeatherService.fetch_weather(zipcode, country)
-    debugger
     if @weather
       @weather[:location] = params["location"]
       Rails.logger.info "Retrieved weather: #{@weather.inspect}"
