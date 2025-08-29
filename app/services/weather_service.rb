@@ -10,7 +10,7 @@ class WeatherService
     cached = Rails.cache.read(key)
     if cached
       Rails.logger.info "✅ Cache hit for #{zipcode}"
-      cached.merge!(fromCache: true)
+      cached.merge!(fromAPI: false)
       return cached
     end
 
